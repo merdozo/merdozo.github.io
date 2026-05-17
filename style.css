@@ -1,0 +1,242 @@
+/* style.css */
+
+/* --- Temel Ayarlar(Hzırlık) --- */
+:root {
+    /* Vurgu rengi: Yanık Turuncu */
+    --primary-color: #E67E22;
+    /* Arka plan rengi: Koyu siyah-gri */
+    --bg-color: #0A0A0A;
+    /*Kartın ana rengi: saydam-mat */
+    --card-bg: rgba(26, 26, 26, 0.95);
+    /* Ana metin rengi: kirli beyaz */
+    --text-color: #F0F0F0;
+    /* Unvan ve beceri metni: mat gri */
+    --sub-text-color: #AAAAAA;
+    /* Font eşleşmeleri */
+    --display-font: 'Playfair Display' , serif;
+    --monno-font: 'JetBrains Mono', monospace;
+}
+
+/*Tüm ögeler için temel sıfırlama*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(mono-font); /*varsayılan fontumuz temiz sans-serif */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center; /*kartı yatayda ortala */
+    align-items: center; /*kartı dikeyde ortala*/
+    min-height: 100vh; /*tüm ekran yüksekliğini kapla*/
+    overflow: hidden; /*taşmaları gizle*/
+    position: relative; /*arka plan animasyonu için gerekli*/
+    /* 3d effekti için derinlik */
+    perspective: 1000px;
+}
+
+/* Google Fonts'dan karakterli fontları yüklüyoruz */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;500&family=Playfair+Display:wght@700&display=swap');
+
+/* --- Arkaplan animasyonu --- */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Kartın arkasında kalıyor*/
+    background: radial-gradient(circle, rgba(230, 126, 34, 0.05) 0%, rgba(10, 10, 10, 1)100%);
+
+}
+
+.background-animation::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle, var(--sub-text-color) 0.5px, transparent 0.5px);
+    background-size: 40px 40px; /*veri noktalarının aralığı*/
+    opacity: 0.1; /*noktaları çok silik yapar*/
+    animation: dotsMove 30s linear infinite; /* çok yavaş hareket*/
+}
+
+@keyframes dotsMove {
+    from{
+        background-position: 0 0;
+    }
+    to {
+        background-position: -40px -40px;
+    }
+}
+
+/* --- Ana kartvizit Kapsayıcısı -- */
+.card-container {
+    background: var(--card-bg);
+    padding: 4rem 3rem;
+    width: 90%;
+    max-width: 480px; /*dar mat*/
+    border-radius: 6px; /*sert köşeler*/
+    position: relative;
+    box-shadow: 
+        0 15px 50px rgba(0, 0, 0, 0.8), /*üsttte ince bir iç parlaklık*/
+        inset 0 1px 3px rgba(255, 255, 255, 0.03); /*çok silik bir sınır*/
+        overflow: hidden;
+        text-align: center; /*metinler ortala*/
+        backdrop-filter: blur(5px); /*buzlu cam dokusu ama mat*/
+    /*fare karttan çıkınca yumuşakça eski haline dönmesi için*/
+    transition: transform 0.1s ease;
+    transform-style: preserve-3d;
+}
+
+.card-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--primary-color); /*vurgu reng,inde bir bant*/
+}
+
+/*Profil bölümü*/
+.profile-section {
+    margin-bottom: 3rem;
+}
+
+/* monogram (mş)*/
+.avatar {
+    width: 90px;
+    height: 90px;
+    background: radial-gradient(circle, rgba(230, 126, 34, 0.05) 0%, rgba(10, 10, 10, 0.1) 100%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 1.5rem auto;
+    border: 2px solid rgba(230, 126, 34, 0.01); /*vurgu renginde ince bir çerçeve*/
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.05);
+
+}
+.avatar h1 {
+    font-family: var(--display-font);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: -2px;
+}
+
+/*isim*/
+.background-animation::after {
+    font-family: var(--display-font);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/*ünvan*/
+.title {
+    font-family: var(--mono-font);
+    font-weight: 300;
+    font-size: 1rem;
+    color: var(--sub-text-color);
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.5px;
+}
+
+/*beceri listesi*/
+.tech-stack {
+    font-family: var(--monno-font);
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: rgba(230, 126, 34, 0.7);
+    letter-spacing: 1px;
+    text-transform: uppercase; /*tümünü büyük harf yap*/
+}
+
+/* --- İletişim Bölümü --- */
+.contact-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+/*İletişime geç butonu */
+.btn {
+    text-decoration: none;
+    background-color: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-family: var(--mono-font);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s ease-in-out; /*yumuşak geçiş*/
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    background: rgba(230, 126, 34, 0.05);
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.3)
+        0 0 10px rgba(230, 126, 34, 0.2);
+}
+
+/* Sosyal medya ikonları*/
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.social-links a {
+    text-decoration: none;
+    color: var(--sub-text-color); /* mat-gri ikonlar*/
+    font-size: 1.6rem;
+    transition: all 0.3s ease-in-out;
+    display: inline-block;
+}
+
+.social-links a:hover {
+    color: var(--primary-color); /*üzerine gelince vurgu rengi*/
+    transform: translateY(-3px) scale(1.1);
+    text-shadow: 0 0 15px rgba(230, 126, 34, 0.6);
+}
+
+/* --- responsive tasarım (mobil) --- */
+@media (max-width: 480px) {
+    .card-container {
+        padding: 3rem 2rem;
+        border-radius: 0; /*mobilden tam genişlik*/
+    }
+    .name {
+        font-size: 1.8rem;
+    }
+    .avatar {
+        width: 75px;
+        height: 75px;
+    }
+
+    .avatar h1 {
+        font-size: 2.2rem;
+    }
+
+
+
+}
